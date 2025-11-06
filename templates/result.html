@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family:'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            height:100vh;
+            margin:0;
+        }
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding:50px;
+            border-radius:25px;
+            width:450px;
+            text-align:center;
+            box-shadow:0 8px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+        h2 { 
+            color:#ff2e63; 
+            margin-bottom:20px; 
+        }
+        .result {
+            margin:20px 0;
+            font-weight:bold;
+            font-size:20px;
+        }
+        .safe {
+            color:green;
+        }
+        .warning {
+            color:#d91f4a;
+        }
+        .extra-info {
+            margin-top:20px;
+            font-size:16px;
+            color:#333;
+            text-align: left;
+        }
+        button {
+            background:#ff2e63;
+            color:white;
+            padding:12px 0;
+            border:none;
+            border-radius:12px;
+            width:48%;
+            margin:5px 1%;
+            cursor:pointer;
+            font-size:16px;
+            transition:0.3s;
+        }
+        button:hover { 
+            background:#b0173d; 
+            transform:scale(1.05); 
+        }
+        .images {
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            margin-bottom:25px;
+        }
+        .images img {
+            width:60px;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .images img:hover {
+            transform: scale(1.1);
+        }
+        @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="images">
+            <img src="https://img.icons8.com/color/96/000000/doctor-male.png" alt="Doctor Icon">
+            <img src="https://img.icons8.com/color/96/000000/heart-with-pulse.png" alt="Heart Icon">
+        </div>
+
+        <h2>Your Heart Prediction</h2>
+
+        {% if prediction_text.lower() == "low risk" %}
+            <div class="result safe">💖 Your heart is safe and healthy!</div>
+        {% else %}
+            <div class="result warning">⚠️ High Risk of Heart Disease Detected!</div>
+            <div class="extra-info">
+                🩺 Please take precautions:<br>
+                • Maintain a healthy diet<br>
+                • Exercise regularly<br>
+                • Avoid smoking & alcohol<br>
+                • Get regular health checkups<br><br>
+                🏥 Nearby Hospitals:<br>
+                1️⃣ Apollo Hospital, Palampur — 📞 +91-98765-43210<br>
+                2️⃣ HeartCare Clinic, Dharamshala — 📞 +91-98765-54321
+            </div>
+        {% endif %}
+
+        <a href="/"><button>Go Home</button></a>
+        <a href="/prediction"><button>Predict Again</button></a>
+    </div>
+</body>
+</html>
